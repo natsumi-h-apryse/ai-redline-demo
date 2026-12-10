@@ -1,0 +1,6 @@
+node_modules/
+public/lib/webviewer/
+dist/
+
+.env
+AI Redline Demo Prompt.md

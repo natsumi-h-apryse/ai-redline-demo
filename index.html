@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Redline Demo - Apryse DOCX Editor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="panel">
+      <header class="panel-header">
+        <h1>AI 修正提案</h1>
+        <p class="subtitle">提案を適用すると、校閲モードでトラックチェンジとして記録されます。</p>
+        <div class="toolbar">
+          <button id="btn-apply-all" class="btn primary" disabled>すべて適用</button>
+          <button id="btn-accept-all" class="btn" disabled>すべて承認</button>
+          <button id="btn-reject-all" class="btn" disabled>すべて却下</button>
+          <button id="btn-download" class="btn" disabled>DOCX をダウンロード</button>
+        </div>
+        <div id="viewer-status" class="viewer-status">WebViewer を読み込み中…</div>
+      </header>
+
+      <section class="section">
+        <ul id="suggestion-list" class="suggestion-list"></ul>
+      </section>
+    </aside>
+
+    <main id="viewer" class="viewer"></main>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="lib/webviewer/webviewer.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

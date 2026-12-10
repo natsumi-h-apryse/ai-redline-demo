@@ -1,0 +1,89 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 13px;
+  color: #1f2933;
+  background: #f4f6f8;
+}
+
+.layout { display: flex; height: 100vh; }
+
+.panel {
+  width: 360px;
+  flex: 0 0 360px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background: #fff;
+  border-right: 1px solid #d9dee3;
+}
+.viewer { flex: 1 1 auto; min-width: 0; height: 100%; }
+
+.panel-header {
+  position: sticky; top: 0; z-index: 2;
+  padding: 14px 16px 10px;
+  background: #fff;
+  border-bottom: 1px solid #e4e7eb;
+}
+.panel-header h1 { margin: 0; font-size: 17px; }
+.subtitle { margin: 4px 0 10px; color: #616e7c; font-size: 12px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 6px; }
+.viewer-status { margin-top: 8px; font-size: 11px; color: #616e7c; }
+.viewer-status.error { color: #c62828; }
+
+.section { padding: 12px 16px; border-bottom: 1px solid #e4e7eb; }
+
+.btn {
+  font: inherit; font-size: 12px;
+  padding: 5px 10px;
+  border: 1px solid #cbd2d9; border-radius: 4px;
+  background: #fff; color: #1f2933;
+  cursor: pointer;
+}
+.btn:hover:not(:disabled) { background: #f0f4f8; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.primary { background: #0b57d0; border-color: #0b57d0; color: #fff; }
+.btn.primary:hover:not(:disabled) { background: #0842a0; }
+.btn.accept { border-color: #2e7d32; color: #2e7d32; }
+.btn.reject { border-color: #c62828; color: #c62828; }
+
+.suggestion-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.card {
+  border: 1px solid #d9dee3; border-left: 4px solid #9aa5b1; border-radius: 6px;
+  padding: 10px 12px; background: #fff;
+}
+.card.status-applied { border-left-color: #f9a825; }
+.card.status-accepted { border-left-color: #2e7d32; }
+.card.status-rejected { border-left-color: #757575; }
+.card.status-failed { border-left-color: #c62828; }
+.card.status-resolved { border-left-color: #6a1b9a; }
+.card-head { display: flex; align-items: center; gap: 6px; }
+.card-id { font-family: ui-monospace, Menlo, monospace; color: #7b8794; font-size: 11px; }
+.card-title { font-weight: 600; flex: 1; }
+.reason { margin: 6px 0; color: #52606d; font-size: 12px; }
+.diff { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 8px; background: #f8f9fa; border-radius: 4px; }
+.diff del { color: #c62828; }
+.diff ins { color: #1565c0; text-decoration: underline; }
+.arrow { color: #9aa5b1; }
+.meta { margin: 6px 0 0; font-size: 11px; color: #7b8794; word-break: break-all; }
+.card-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+.badge { font-size: 11px; padding: 1px 7px; border-radius: 10px; white-space: nowrap; }
+.badge.pending { background: #e4e7eb; color: #3e4c59; }
+.badge.applied { background: #fff3cd; color: #8a6100; }
+.badge.accepted { background: #e3f4e4; color: #1b5e20; }
+.badge.rejected { background: #eeeeee; color: #424242; }
+.badge.failed { background: #fde2e2; color: #b71c1c; }
+.badge.resolved { background: #f1e4f7; color: #6a1b9a; }
+
+
+
+.toast-container { position: fixed; right: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 8px; z-index: 1000; }
+.toast {
+  max-width: 360px; padding: 10px 14px; border-radius: 6px;
+  background: #323f4b; color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.2);
+  transition: opacity .4s;
+}
+.toast.error { background: #c62828; }
+.toast.hide { opacity: 0; }
